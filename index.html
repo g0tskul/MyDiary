@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Meu Diário</title>
+  <link rel="stylesheet" type="text/css" href="diary.css">
+
+  <style>
+    body {
+      font-family: Papyrus;
+      background-color: #121212;
+      color: #f0f0f0;
+      padding: 20px;
+    }
+
+    input, button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background-color: blue;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .div-es{
+    display: auto;
+    background-color: white;
+    color: black;
+    font-family: Papyrus;
+    }
+  </style>
+</head>
+<body>
+<img src="md.gif">
+  <h2>Crie sua conta</h2>
+
+<div class="div-es">
+  <h2>O que é o My Diary?</h2>
+  <p>*My Diary, basicamente, é um diário online. Esse lugar é perfeito para escrever sua rotina, pensamentos, sentimentos e reflexões!</p>
+  <p>*Você pode acessar de qualquer lugar e manter suas memórias organizadas com segurança :)</p>
+  <nav>≽^•⩊•^≼ Aproveite</nav>
+</div>
+
+<br>
+<br>
+<br>
+  <form id="cadastroForm">
+    <input type="text" id="nome" placeholder="Nome">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="senha" placeholder="Senha">
+    <input type="password" id="confirmarSenha" placeholder="Confirmar Senha">
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <h2>Já tem conta?</h2>
+  <form id="loginForm">
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginSenha" placeholder="Senha">
+    <button type="submit">Entrar</button>
+  </form>
+
+  <script>
+    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || {};
+
+    document.getElementById('cadastroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const senha = document.getElementById('senha').value;
+      const confirmarSenha = document.getElementById('confirmarSenha').value;
+
+      if (!nome || !email || !senha || !confirmarSenha) {
+        alert("Preencha todos os campos.");
+        return;
+      }
+
+      if (!/\S+@\S+\.\S+/.test(email)) {
+        alert("Digite um e-mail válido.");
+        return;
+      }
+
+      if (senha.length < 12) {
+        alert("A senha deve ter pelo menos 12 caracteres.");
+        return;
+      }
+
+      if (senha !== confirmarSenha) {
+        alert("As senhas não coincidem.");
+        return;
+      }
+
+      usuarios[email] = { nome, senha, mensagens: [] };
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+      localStorage.setItem("usuarioLogado", email);
+      alert("Cadastro realizado com sucesso!");
+      window.location.href = "MeuDiario.html";
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const senha = document.getElementById('loginSenha').value;
+
+      if (usuarios[email] && usuarios[email].senha === senha) {
+        localStorage.setItem("usuarioLogado", email);
+        alert("Login realizado com sucesso!");
+        window.location.href = "MeuDiario.html";
+      } else {
+        alert("Email ou senha incorretos.");
+      }
+    });
+  </script>
+</body>
+</html>
